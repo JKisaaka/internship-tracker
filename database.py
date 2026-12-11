@@ -48,3 +48,14 @@ def update_status(app_id, new_status):
     connection.commit()
     connection.close()
     return cursor.rowcount
+
+
+def delete_application(app_id):
+    connection = sqlite3.connect(DB_FILE)
+    cursor = connection.execute(
+        "DELETE FROM applications WHERE id = ?",
+        (app_id,),
+    )
+    connection.commit()
+    connection.close()
+    return cursor.rowcount

@@ -2,7 +2,13 @@ import argparse
 from datetime import date
 
 from application import Application
-from database import add_application, create_table, get_applications, update_status
+from database import (
+    add_application,
+    create_table,
+    delete_application,
+    get_applications,
+    update_status,
+)
 
 STATUSES = ["Applied", "Interview", "Offer", "Rejected"]
 
@@ -23,6 +29,9 @@ def main():
     update_parser.add_argument("id", type=int)
     update_parser.add_argument("status", choices=STATUSES)
 
+    delete_parser = subparsers.add_parser("delete", help="Remove an application")
+    delete_parser.add_argument("id", type=int)
+
     args = parser.parse_args()
 
     if args.command == "add":
@@ -37,6 +46,11 @@ def main():
             print(f"No application with ID {args.id}.")
         else:
             print(f"Application {args.id} is now: {args.status}")
+    elif args.command == "delete":
+        if delete_application(args.id) == 0:
+            print(f"No application with ID {args.id}.")
+        else:
+            print(f"Deleted application {args.id}.")
 
 
 if __name__ == "__main__":
