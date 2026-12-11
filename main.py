@@ -32,6 +32,11 @@ def main():
     delete_parser = subparsers.add_parser("delete", help="Remove an application")
     delete_parser.add_argument("id", type=int)
 
+    followups_parser = subparsers.add_parser(
+        "followups", help="Show applications that need a follow-up"
+    )
+    followups_parser.add_argument("--days", type=int, default=7)
+
     args = parser.parse_args()
 
     if args.command == "add":
@@ -51,6 +56,16 @@ def main():
             print(f"No application with ID {args.id}.")
         else:
             print(f"Deleted application {args.id}.")
+    elif args.command == "followups":
+        due = [
+            app
+            for app in get_applications()
+            if app.status == "Applied" and app.days_since_applied() >= args.days
+        ]
+        if not due:
+            print("No follow-ups needed.")
+        for app in due:
+            print(f"{app.id} | {app.company} | {app.role} | applied {app.days_since_applied()} days ago")
 
 
 if __name__ == "__main__":
