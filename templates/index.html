@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Internship Application Tracker</title>
+</head>
+<body>
+    <h1>Internship Application Tracker</h1>
+
+    <h2>Add an application</h2>
+    <form action="/add" method="post">
+        <input type="text" name="company" placeholder="Company" required>
+        <input type="text" name="role" placeholder="Role" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Your applications</h2>
+    {% if applications %}
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Date applied</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        {% for application in applications %}
+        <tr>
+            <td>{{ application.id }}</td>
+            <td>{{ application.company }}</td>
+            <td>{{ application.role }}</td>
+            <td>{{ application.date_applied }}</td>
+            <td>
+                <form action="/update/{{ application.id }}" method="post">
+                    <select name="status">
+                        {% for status in statuses %}
+                        <option value="{{ status }}" {% if status == application.status %}selected{% endif %}>{{ status }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+            <td>
+                <form action="/delete/{{ application.id }}" method="post" onsubmit="return confirm('Delete this application?');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No applications yet.</p>
+    {% endif %}
+</body>
+</html>
